@@ -11,7 +11,7 @@ use Psr\Http\Message\ResponseInterface;
  * @author   Jan Willem Kaper <kapersoft@gmail.com>
  * @license  MIT (see License.txt)
  *
- * @link     http://github.com/kapersoft/sharefile-api
+ * @link     https://github.com/kalamuna/sharefile-api
  */
 class BadRequest extends Exception
 {

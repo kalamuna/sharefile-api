@@ -9,6 +9,7 @@ use GuzzleHttp\Psr7\Response;
 use org\bovigo\vfs\vfsStream;
 use Kapersoft\ShareFile\Client;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Exception\ClientException;
 use org\bovigo\vfs\content\LargeFileContent;
@@ -21,7 +22,7 @@ use org\bovigo\vfs\content\LargeFileContent;
  * @author   Jan Willem Kaper <kapersoft@gmail.com>
  * @license  MIT (see License.txt)
  *
- * @link     http://github.com/kapersoft/sharefile-api
+ * @link     https://github.com/kalamuna/sharefile-api
  */
 class TestClient extends TestCase
 {
@@ -52,10 +53,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_be_instantiated.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_be_instantiated() // @codingStandardsIgnoreLine
     {
         $mockHandler = new MockHandler(
@@ -78,10 +78,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_throw_an_exception.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_an_exception() // @codingStandardsIgnoreLine
     {
         $mockHandler = new MockHandler(
@@ -105,10 +104,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_handle_an_incorrect_authentication_response.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_handle_an_incorrect_authentication_response() // @codingStandardsIgnoreLine
     {
         $mockHandler = new MockHandler(
@@ -131,10 +129,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_throw_an_client_exception.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_an_client_exception() // @codingStandardsIgnoreLine
     {
         $mockHandler = new MockHandler(
@@ -160,10 +157,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_user.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_user() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.AccountUser', 'Email' => 'user@company.com'];
@@ -179,10 +175,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_create_folder_and_overwrite.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_folder_and_overwrite() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.Folder', 'FileName' => 'My Folder', 'Description' => 'My Description'];
@@ -199,10 +194,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_create_folder_not_overwrite.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_folder_not_overwrite() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.Folder', 'FileName' => 'My Folder', 'Description' => 'My Description'];
@@ -219,10 +213,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_an_item_without_children.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_an_item_without_children() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.Folder', 'Id' => 'top'];
@@ -238,16 +231,15 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_an_item_with_children.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_an_item_with_children() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'odata.metadata', 'odata.count' => '2', 'value' => []];
         $mockClient = $this->getMockClient($expectedResponse);
 
-        $response = $mockClient->getItemBreadcrumps(Client::FOLDER_HOME);
+        $response = $mockClient->getItemBreadcrumbs(Client::FOLDER_HOME);
 
         $this->assertSame('GET', (string) $this->getLastRequest()->getMethod());
         $this->assertSame('https://subdomain.sf-api.com/sf/v3/Items(home)/Breadcrumbs', (string) $this->getLastRequest()->getUri());
@@ -257,10 +249,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_item_by_path.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_item_by_path() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.File', 'FileName' => 'picture.jpg'];
@@ -274,13 +265,12 @@ class TestClient extends TestCase
     }
 
     /**
-     * Test for it_can_get_item_breadcrumps.
-     *
-     * @test
+     * Test for it_can_get_item_breadcrumbs.
      *
      * @return void
      */
-    public function it_can_get_item_breadcrumps() // @codingStandardsIgnoreLine
+    #[Test]
+    public function it_can_get_item_breadcrumbs() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.Folder', 'Id' => 'top', 'Children' => ''];
         $mockClient = $this->getMockClient($expectedResponse);
@@ -295,10 +285,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_copy_and_not_overwrite.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_copy_and_not_overwrite() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.File', 'Id' => 'file_id'];
@@ -314,10 +303,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_copy_and_overwrite.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_copy_and_overwrite() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.File', 'Id' => 'file_id'];
@@ -333,10 +321,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_update_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_update_an_item() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['Name' => 'picture.jpg', 'Description' => 'Best selfie ever!', 'FileName' => 'picture.jpg'];
@@ -353,10 +340,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_delete_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_delete_an_item() // @codingStandardsIgnoreLine
     {
         $expectedResponse = '';
@@ -372,10 +358,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_download_url_of_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_download_url_of_an_item() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['DownloadUrl' => 'https://storage-eu-208.sharefile.com/download.ashx?dt=my_download_key'];
@@ -391,10 +376,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_contents_of_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_contents_of_an_item() // @codingStandardsIgnoreLine
     {
         $expectedResponse = 'My Item Contents';
@@ -408,12 +392,42 @@ class TestClient extends TestCase
     }
 
     /**
-     * Test for it_can_get_chunk_uri.
-     *
-     * @test
+     * Test for it_does_not_decode_json_contents_of_an_item.
      *
      * @return void
      */
+    #[Test]
+    public function it_does_not_decode_json_contents_of_an_item() // @codingStandardsIgnoreLine
+    {
+        $expectedResponse = '{"key":"value"}';
+        $mockClient = $this->getMockClient($expectedResponse);
+
+        $response = $mockClient->getItemContents('file_id');
+
+        $this->assertSame($expectedResponse, $response);
+    }
+
+    /**
+     * Test for it_can_get_item_by_path_with_special_characters.
+     *
+     * @return void
+     */
+    #[Test]
+    public function it_can_get_item_by_path_with_special_characters() // @codingStandardsIgnoreLine
+    {
+        $mockClient = $this->getMockClient(['Id' => 'item_id']);
+
+        $mockClient->getItemByPath('/R&D/file #1+2.txt', 'folder_id');
+
+        $this->assertSame('https://subdomain.sf-api.com/sf/v3/Items(folder_id)/ByPath?Path=/R%26D/file%20%231%2B2.txt', (string) $this->getLastRequest()->getUri());
+    }
+
+    /**
+     * Test for it_can_get_chunk_uri.
+     *
+     * @return void
+     */
+    #[Test]
     public function it_can_get_chunk_uri() // @codingStandardsIgnoreLine
     {
         $vfsFile = $this->createMockFile('textfile.txt', 'The contents of the file');
@@ -431,10 +445,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_upload_an_item_using_http_post.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_upload_an_item_using_single_http_post() // @codingStandardsIgnoreLine
     {
         $vfsFile = $this->createMockFile('textfile.txt', 'The contents of the file');
@@ -473,10 +486,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_upload_an_item_using_http_post.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_upload_an_item_using_multiple_http_posts() // @codingStandardsIgnoreLine
     {
         $vfsFile = $this->createMockFile('textfile.txt', LargeFileContent::withKilobytes(10));
@@ -506,8 +518,12 @@ class TestClient extends TestCase
             $mockHandler
         );
 
-        $handle = fopen($vfsFile->url(), 'r');
+        $handle = fopen('php://temp', 'r+');
+        stream_copy_to_stream(fopen($vfsFile->url(), 'r'), $handle);
+        rewind($handle);
         $response = $mockClient->uploadFileStreamed($handle, 'folder_id', 'large_file.txt', false, true, true, 8192);
+
+        $this->assertTrue(is_resource($handle), "The caller's stream should stay open.");
 
         $this->assertSame('POST', (string) $this->getLastRequest()->getMethod());
         $this->assertSame('https://storage-eu-202.sharefile.com/upload.aspx?uploadid=my_upload_id&index=1&byteOffset=8192&hash=9598acee9824e6a39d1eda8024fd0846&filehash=5795fa7c504e4b99a01644a300e74c66&finish=true', (string) $this->getLastRequest()->getUri());
@@ -517,10 +533,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_download_a_thumbnail.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_download_a_thumbnail() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['Uri' => 'https://thumbnail-eu.sharefile.com/thumbnail.aspx?encparams=my_encparams'];
@@ -536,10 +551,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_a_web_app_link.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_a_web_app_link() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['Uri' => ' https://subdomain.sharefile.com?encparams=my_encparams'];
@@ -555,10 +569,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_create_a_share.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_a_share() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['Uri' => 'https://subdomain.sharefile.com/d-shareId'];
@@ -575,10 +588,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_access_control_with_user_id.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_access_control_with_user_id() // @codingStandardsIgnoreLine
     {
         $expectedResponse = ['odata.type' => 'ShareFile.Api.Models.File', 'Id' => 'principalid=userId,itemid=itemId'];
@@ -595,10 +607,9 @@ class TestClient extends TestCase
     /**
      * Test for it_can_get_access_control_with_user_id.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_access_control_without_user_id() // @codingStandardsIgnoreLine
     {
         $expectedResponse = [
