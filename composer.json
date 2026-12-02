@@ -1,5 +1,5 @@
 {
-    "name": "kapersoft/sharefile-api",
+    "name": "kalamuna/sharefile-api",
     "description": "A minimal implementation of ShareFile Api",
     "keywords": [
         "kapersoft",
@@ -8,7 +8,7 @@
         "api",
         "php"
     ],
-    "homepage": "https://github.com/kapersoft/sharefile-api",
+    "homepage": "https://github.com/kalamuna/sharefile-api",
     "license": "MIT",
     "authors": [
         {
