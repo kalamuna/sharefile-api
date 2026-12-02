@@ -1,7 +1,5 @@
+[![Tests](https://github.com/kalamuna/sharefile-api/actions/workflows/tests.yml/badge.svg)](https://github.com/kalamuna/sharefile-api/actions/workflows/tests.yml)
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/kalamuna/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kalamuna/sharefile-api)
-[![Build Status](https://img.shields.io/travis/kapersoft/sharefile-api/master.svg?style=flat-square)](https://travis-ci.org/kapersoft/sharefile-api)
-[![StyleCI](https://styleci.io/repos/101933034/shield?branch=master)](https://styleci.io/repos/101933034)
-[![Quality Score](https://img.shields.io/scrutinizer/g/kapersoft/sharefile-api.svg?style=flat-square)](https://scrutinizer-ci.com/g/kapersoft/sharefile-api)
 [![Total Downloads](https://img.shields.io/packagist/dt/kalamuna/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kalamuna/sharefile-api)
 
 # A minimal implementation of the ShareFile Api
@@ -45,18 +43,12 @@ With an OAuth2 key you can instantiate a `Kapersoft\ShareFile\Client`:
 $client = new Client('hostname', 'client_id', 'secret', 'username', 'password');
 ```
 
-Look in [the source code of `Kapersoft\ShareFile\Client`](https://github.com/kapersoft/sharefile-api/blob/master/src/Client.php) to discover the methods you can use. More examples can be found in [the source code of `Kapersoft\ShareFile\Test\TestShareFileApi`](https://github.com/kapersoft/sharefile-api/blob/master/tests/TestShareFileApi.php).
-
-## Changelog
-Please see [CHANGELOG](CHANGELOG.md) for more information what has changed recently.
+Look in [the source code of `Kapersoft\ShareFile\Client`](https://github.com/kalamuna/sharefile-api/blob/master/src/Client.php) to discover the methods you can use. More examples can be found in [the source code of `Kapersoft\ShareFile\Test\TestShareFileApi`](https://github.com/kalamuna/sharefile-api/blob/master/tests/TestShareFileApi.php).
 
 ## Testing
 In the `/tests`-folder are two tests defined:
 - `TestClient.php` tests the `Kapersoft\ShareFile\Client`-class using mock Guzzle objects;
 - `TestShareFileApi.php` tests the `Kapersoft\ShareFile\Client`-class using the live ShareFile API. To use this test fill in your ShareFile credentials under section `<PHP>` of the `phpunit.xml.dist`-file in the project root folder. Some tests need additional parameters to run. These parameters can be found in the first lines of the test.
  
-## Security
-If you discover any security related issues, please email kapersoft@gmail.com instead of using the issue tracker.
-
 ## License
 The MIT License (MIT). Please see [License File](LICENSE.txt) for more information.

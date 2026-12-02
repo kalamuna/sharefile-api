@@ -3,7 +3,6 @@
 namespace Kapersoft\ShareFile;
 
 use Exception;
-use GuzzleHttp\Psr7;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\Client as GuzzleClient;
@@ -16,7 +15,7 @@ use Kapersoft\ShareFile\Exceptions\BadRequest;
  * @author   Jan Willem Kaper <kapersoft@gmail.com>
  * @license  MIT (see License.txt)
  *
- * @link     http://github.com/kapersoft/sharefile-api
+ * @link     https://github.com/kalamuna/sharefile-api
  */
 class Client
 {
@@ -191,6 +190,8 @@ class Client
      */
     public function getItemByPath(string $path, string $itemId = ''):array
     {
+        $path = str_replace('%2F', '/', rawurlencode($path));
+
         if (empty($itemId)) {
             return $this->get("Items/ByPath?Path={$path}");
         } else {
@@ -199,15 +200,29 @@ class Client
     }
 
     /**
-     * Get breadcrumps of an item.
+     * Get breadcrumbs of an item.
      *
      * @param string $itemId Item Id
      *
      * @return array
      */
-    public function getItemBreadcrumps(string $itemId):array
+    public function getItemBreadcrumbs(string $itemId):array
     {
         return $this->get("Items({$itemId})/Breadcrumbs");
+    }
+
+    /**
+     * Get breadcrumbs of an item.
+     *
+     * @param string $itemId Item Id
+     *
+     * @return array
+     *
+     * @deprecated Use getItemBreadcrumbs() instead.
+     */
+    public function getItemBreadcrumps(string $itemId):array
+    {
+        return $this->getItemBreadcrumbs($itemId);
     }
 
     /**
@@ -295,14 +310,14 @@ class Client
     }
 
     /**
-     * Get contents of and item.
+     * Get contents of an item.
      *
      * @param string $itemId             Item id
-     * @param bool   $includeallversions $includeallversions For folder downloads only, includes old versions of files in the folder in the zip when true, current versions only when false (default)
+     * @param bool   $includeallversions For folder downloads only, includes old versions of files in the folder in the zip when true, current versions only when false (default)
      *
-     * @return mixed
+     * @return string
      */
-    public function getItemContents(string $itemId, bool $includeallversions = false)
+    public function getItemContents(string $itemId, bool $includeallversions = false):string
     {
         $parameters = $this->buildHttpQuery(
             [
@@ -311,7 +326,7 @@ class Client
             ]
         );
 
-        return $this->get("Items({$itemId})/Download?{$parameters}");
+        return $this->request('GET', "Items({$itemId})/Download?{$parameters}", null, false);
     }
 
     /**
@@ -397,7 +412,7 @@ class Client
      *
      * @return string
      */
-    public function uploadFileStreamed($stream, string $folderId, string $filename = null, bool $unzip = false, bool $overwrite = true, bool $notify = true, int $chunkSize = null):string
+    public function uploadFileStreamed($stream, string $folderId, ?string $filename = null, bool $unzip = false, bool $overwrite = true, bool $notify = true, ?int $chunkSize = null):string
     {
         $filename = $filename ?? stream_get_meta_data($stream)['uri'];
         if (empty($filename)) {
@@ -405,11 +420,13 @@ class Client
         }
 
         $chunkUri = $this->getChunkUri('streamed', $filename, $folderId, $unzip, $overwrite, $notify, true, $stream);
-        $chunkSize = $chunkSize ?? SELF::DEFAULT_CHUNK_SIZE;
+        $chunkSize = $chunkSize ?? self::DEFAULT_CHUNK_SIZE;
         $index = 0;
+        $fileHash = hash_init('md5');
 
         // First Chunk
         $data = $this->readChunk($stream, $chunkSize);
+        hash_update($fileHash, $data);
         while (! ((strlen($data) < $chunkSize) || feof($stream))) {
             $parameters = $this->buildHttpQuery(
                 [
@@ -428,6 +445,7 @@ class Client
             // Next chunk
             $index++;
             $data = $this->readChunk($stream, $chunkSize);
+            hash_update($fileHash, $data);
         }
 
         // Final chunk
@@ -436,8 +454,8 @@ class Client
                 'index'      => $index,
                 'byteOffset' => $index * $chunkSize,
                 'hash'       => md5($data),
-                'filehash'   => Psr7\Utils::hash(Psr7\Utils::streamFor($stream), 'md5'),
-                'finish'    => true,
+                'filehash'   => hash_final($fileHash),
+                'finish'     => true,
             ]
         );
 
@@ -531,12 +549,13 @@ class Client
      * @param string             $method   HTTP Method
      * @param string             $endpoint API endpoint
      * @param mixed|string|array $json     POST body (optional)
+     * @param bool               $decode   Decode JSON responses (optional)
      *
      * @throws Exception
      *
      * @return mixed
      */
-    protected function request(string $method, string $endpoint, $json = null)
+    protected function request(string $method, string $endpoint, $json = null, bool $decode = true)
     {
         $uri = $this->buildUri($endpoint);
         $options = $json != null ? ['json' => $json] : [];
@@ -548,8 +567,13 @@ class Client
         }
 
         $body = (string) $response->getBody();
+        if (! $decode || $body === '') {
+            return $body;
+        }
 
-        return $this->jsonValidator($body) ? json_decode($body, true) : $body;
+        $data = json_decode($body, true);
+
+        return json_last_error() === JSON_ERROR_NONE ? $data : $body;
     }
 
     /**
@@ -690,23 +714,5 @@ class Client
                 $parameters
             )
         );
-    }
-
-    /**
-     * Validate JSON.
-     *
-     * @param mixed $data JSON variable
-     *
-     * @return bool
-     */
-    protected function jsonValidator($data = null):bool
-    {
-        if (! empty($data)) {
-            @json_decode($data);
-
-            return json_last_error() === JSON_ERROR_NONE;
-        }
-
-        return false;
     }
 }

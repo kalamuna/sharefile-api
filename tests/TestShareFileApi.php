@@ -5,6 +5,7 @@ namespace Kapersoft\ShareFile\Test;
 use org\bovigo\vfs\vfsStream;
 use Kapersoft\ShareFile\Client;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Test;
 use org\bovigo\vfs\vfsStreamFile;
 use GuzzleHttp\Exception\ClientException;
 use GuzzleHttp\Exception\ConnectException;
@@ -16,7 +17,7 @@ use Kapersoft\ShareFile\Exceptions\BadRequest;
  * @author   Jan Willem Kaper <kapersoft@gmail.com>
  * @license  MIT (see License.txt)
  *
- * @link     http://github.com/kapersoft/sharefile-api
+ * @link     https://github.com/kalamuna/sharefile-api
  */
 class TestShareFileApi extends TestCase
 {
@@ -47,10 +48,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_be_instantiated.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_be_instantiated() // @codingStandardsIgnoreLine
     {
         $this->checkCredentials();
@@ -69,10 +69,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_throw_exception_using_wrong_hostname.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_exception_using_wrong_hostname() // @codingStandardsIgnoreLine
     {
         $this->checkCredentials();
@@ -91,10 +90,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_throw_exception_using_wrong_api_details.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_exception_using_wrong_api_details() // @codingStandardsIgnoreLine
     {
         $this->checkCredentials();
@@ -113,10 +111,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_throw_exception_using_wrong_password.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_exception_using_wrong_password() // @codingStandardsIgnoreLine
     {
         $this->checkCredentials();
@@ -135,10 +132,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_throw_a_badrequest_exception.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_throw_a_badrequest_exception() // @codingStandardsIgnoreLine
     {
         $this->expectException(BadRequest::class);
@@ -149,10 +145,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_user.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_user() // @codingStandardsIgnoreLine
     {
         $response = $this->getClient()->getUser();
@@ -165,10 +160,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_item_without_children.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_item_without_children() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -187,10 +181,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_item_with_children.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_item_with_children() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -207,13 +200,12 @@ class TestShareFileApi extends TestCase
     }
 
     /**
-     * Test for it_can_get_item_breadcrumps.
-     *
-     * @test
+     * Test for it_can_get_item_breadcrumbs.
      *
      * @return void
      */
-    public function it_can_get_item_breadcrumps() // @codingStandardsIgnoreLine
+    #[Test]
+    public function it_can_get_item_breadcrumbs() // @codingStandardsIgnoreLine
     {
         $itemId = '';
         if ($this->mEmpty($itemId)) {
@@ -230,10 +222,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_copy_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_copy_an_item() // @codingStandardsIgnoreLine
     {
         $filePath = '';
@@ -255,10 +246,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_item_by_path.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_item_by_path() // @codingStandardsIgnoreLine
     {
         $itemPath = '';
@@ -275,10 +265,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_create_folder.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_folder() // @codingStandardsIgnoreLine
     {
         $parentId = '';
@@ -299,10 +288,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_create_and_overwrite_a_folder.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_and_overwrite_a_folder() // @codingStandardsIgnoreLine
     {
         $parentId = '';
@@ -323,10 +311,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_delete_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_delete_an_item() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -342,10 +329,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_download_url_of_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_download_url_of_an_item() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -366,10 +352,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_contents_of_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_contents_of_an_item() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -386,10 +371,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_chunk_uri.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_chunk_uri() // @codingStandardsIgnoreLine
     {
         $method = '';
@@ -413,10 +397,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_upload_an_item_using_http_post.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_upload_an_item_using_http_post() // @codingStandardsIgnoreLine
     {
         $filename = '';
@@ -434,10 +417,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_upload_an_item_using_http_post.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_upload_an_item_using_a_stream() // @codingStandardsIgnoreLine
     {
         $filename = '';
@@ -456,10 +438,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_update_an_item.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_update_an_item() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -483,10 +464,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_download_a_thumbnail.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_download_a_thumbnail() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -507,10 +487,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_a_web_app_link.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_a_web_app_link() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -531,10 +510,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_create_shares.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_shares() // @codingStandardsIgnoreLine
     {
         $shareType = '';
@@ -568,10 +546,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_items_access_control_with_user_id.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_items_access_control_with_user_id() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -591,10 +568,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_get_items_access_control_without_user_id.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_get_items_access_control_without_user_id() // @codingStandardsIgnoreLine
     {
         $itemId = '';
@@ -614,10 +590,9 @@ class TestShareFileApi extends TestCase
     /**
      * Test for it_can_create_read_update_and_delete.
      *
-     * @test
-     *
      * @return void
      */
+    #[Test]
     public function it_can_create_read_update_and_delete() // @codingStandardsIgnoreLine
     {
         $rootFolderId = '';
@@ -628,11 +603,11 @@ class TestShareFileApi extends TestCase
         // Get RootFolder
         $rootFolder = $this->getClient()->getItemById($rootFolderId);
 
-        // Get RootFolder Breadcrumps
-        $rootBreadcrumps = $this->getClient()->getItemBreadcrumps($rootFolderId);
+        // Get RootFolder Breadcrumbs
+        $rootBreadcrumbs = $this->getClient()->getItemBreadcrumbs($rootFolderId);
 
         // Calculate root path
-        $rootPath = $rootBreadcrumps['value'];
+        $rootPath = $rootBreadcrumbs['value'];
         $rootPath = array_slice($rootPath, 1, count($rootPath) - 1, true);
         $rootPath = array_map(
             function ($item) {
