@@ -1,8 +1,8 @@
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/kapersoft/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kapersoft/sharefile-api)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/kalamuna/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kalamuna/sharefile-api)
 [![Build Status](https://img.shields.io/travis/kapersoft/sharefile-api/master.svg?style=flat-square)](https://travis-ci.org/kapersoft/sharefile-api)
 [![StyleCI](https://styleci.io/repos/101933034/shield?branch=master)](https://styleci.io/repos/101933034)
 [![Quality Score](https://img.shields.io/scrutinizer/g/kapersoft/sharefile-api.svg?style=flat-square)](https://scrutinizer-ci.com/g/kapersoft/sharefile-api)
-[![Total Downloads](https://img.shields.io/packagist/dt/kapersoft/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kapersoft/sharefile-api)
+[![Total Downloads](https://img.shields.io/packagist/dt/kalamuna/sharefile-api.svg?style=flat-square)](https://packagist.org/packages/kalamuna/sharefile-api)
 
 # A minimal implementation of the ShareFile Api
 This is a minimal PHP implementation of the [ShareFile API](https://api.sharefile.com). It contains only the methods needed for my [flysystem-sharefile adapter](https://github.com/kapersoft/flysystem-sharefile). I am open to PRs that add extra methods to the client. 
@@ -34,7 +34,7 @@ $client->getItemContents($picture['Id']);
 ## Installation
 You can install the package via composer:
 ``` bash
-composer require kapersoft/sharefile-api
+composer require kalamuna/sharefile-api
 ```
 
 ## Usage
